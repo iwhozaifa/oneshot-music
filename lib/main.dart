@@ -53,9 +53,26 @@ class _PlayerState extends State<Player> {
   String? _track, _cover;
 
   @override
+  void initState() {
+    super.initState();
+    _restore();
+  }
+
+  @override
   void dispose() {
     _audio.dispose();
     super.dispose();
+  }
+
+  Future<void> _restore() async {
+    final p = await SharedPreferences.getInstance();
+    final track = p.getString('track'), cover = p.getString('cover');
+    if (!mounted) return;
+    setState(() =>
+        _cover = cover != null && File(cover).existsSync() ? cover : null);
+    if (track != null && File(track).existsSync()) await _load(track);
+    await _audio.setLoopMode(
+        p.getBool('repeat') == true ? LoopMode.one : LoopMode.off);
   }
 
   // The picker hands back a cache copy that Android may clear, so keep our own copy.
