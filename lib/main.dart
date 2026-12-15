@@ -79,6 +79,46 @@ class _Cover extends StatelessWidget {
       );
 }
 
+class _Progress extends StatelessWidget {
+  const _Progress({required this.audio});
+  final AudioPlayer audio;
+
+  static String _fmt(Duration d) =>
+      '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+
+  static const _time = TextStyle(
+      color: muted, fontSize: 13, fontFeatures: [FontFeature.tabularFigures()]);
+
+  @override
+  Widget build(BuildContext context) => StreamBuilder<Duration>(
+        stream: audio.positionStream,
+        builder: (context, snap) {
+          final total = audio.duration ?? Duration.zero;
+          final pos = snap.data ?? Duration.zero;
+          final max = total.inMilliseconds.toDouble();
+          return Column(children: [
+            SliderTheme(
+              data: SliderTheme.of(context)
+                  .copyWith(overlayShape: SliderComponentShape.noOverlay),
+              child: Slider(
+                value: pos.inMilliseconds.toDouble().clamp(0, max),
+                max: max > 0 ? max : 1,
+                onChanged: max > 0
+                    ? (v) => audio.seek(Duration(milliseconds: v.round()))
+                    : null,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(children: [
+              Text(_fmt(pos), style: _time),
+              const Spacer(),
+              Text(_fmt(total), style: _time),
+            ]),
+          ]);
+        },
+      );
+}
+
 
 class _Icon extends StatelessWidget {
   const _Icon(
