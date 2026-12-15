@@ -15,6 +15,32 @@ const text = Color(0xFFF2EEF7);
 const muted = Color(0xFF9A93A8);
 const accent = Color(0xFFC9B6FF);
 
+void main() => runApp(const App());
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+        title: 'One Track',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: ink,
+          colorScheme: const ColorScheme.dark(
+              primary: accent, surface: surface, onSurface: text),
+          sliderTheme: const SliderThemeData(
+            trackHeight: 3,
+            activeTrackColor: text,
+            inactiveTrackColor: Color(0x33F2EEF7),
+            thumbColor: text,
+            thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6),
+          ),
+        ),
+        home: const Player(),
+      );
+}
+
 class Player extends StatefulWidget {
   const Player({super.key});
 
