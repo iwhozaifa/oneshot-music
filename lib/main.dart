@@ -75,17 +75,15 @@ class _PlayerState extends State<Player> {
         p.getBool('repeat') == true ? LoopMode.one : LoopMode.off);
   }
 
-  // The picker hands back a cache copy that Android may clear, so keep our own copy.
+  // Keep our own copy so the track and cover survive the source file moving.
   Future<String?> _pickAndKeep(FileType type, String name) async {
-    final r = await FilePicker.platform.pickFiles(type: type);
-    final src = r?.files.single.path;
-    if (src == null) return null;
+    final f = await FilePicker.pickFile(type: type);
+    if (f == null) return null;
     final dir = await getApplicationDocumentsDirectory();
-    final ext = src.contains('.') ? src.substring(src.lastIndexOf('.')) : '';
     // New file name each time so Image.file doesn't show the cached old cover.
-    final dest =
-        '${dir.path}/$name-${DateTime.now().millisecondsSinceEpoch}-${src.split('/').last.replaceFirst(RegExp(r'\.[^.]+$'), '')}$ext';
-    await File(src).copy(dest);
+    final dest = '${dir.path}/$name-${DateTime.now().millisecondsSinceEpoch}-${f.name}';
+    // Android hands back a content:// uri, so stream the bytes instead of copying a path.
+    await f.readAsByteStream().pipe(File(dest).openWrite());
     final p = await SharedPreferences.getInstance();
     final old = p.getString(name);
     if (old != null && old != dest) File(old).delete().ignore();
