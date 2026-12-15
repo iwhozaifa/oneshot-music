@@ -145,6 +145,54 @@ class _PlayerState extends State<Player> {
             ),
           ),
         ),
+        SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(28, 12, 28, 28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(children: [
+                  const Text('Now playing',
+                      style: TextStyle(color: muted, fontSize: 14)),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: _pickTrack,
+                    icon: const Icon(Icons.library_music_outlined, size: 18),
+                    label: Text(_track == null ? 'Pick track' : 'Change track'),
+                    style: TextButton.styleFrom(
+                        foregroundColor: text,
+                        minimumSize: const Size(48, 48)),
+                  ),
+                ]),
+                const SizedBox(height: 16),
+                _Cover(image: cover, onTap: _pickCover),
+                const SizedBox(height: 32),
+                Text(trackTitle(_track),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        color: text,
+                        fontSize: 26,
+                        height: 1.15,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -.4)),
+                const SizedBox(height: 6),
+                Text(
+                    _track == null
+                        ? 'Pick an audio file from your phone to start.'
+                        : 'From your phone',
+                    style: const TextStyle(color: muted, fontSize: 15)),
+                const SizedBox(height: 24),
+                _Progress(audio: _audio),
+                const SizedBox(height: 12),
+                _Controls(
+                    audio: _audio,
+                    enabled: _track != null,
+                    onRepeat: _toggleRepeat),
+              ],
+            ),
+          ),
+        ),
       ]),
     );
   }
