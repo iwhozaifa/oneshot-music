@@ -119,6 +119,83 @@ class _Progress extends StatelessWidget {
       );
 }
 
+class _Controls extends StatelessWidget {
+  const _Controls(
+      {required this.audio, required this.enabled, required this.onRepeat});
+  final AudioPlayer audio;
+  final bool enabled;
+  final VoidCallback onRepeat;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _Icon(
+            icon: Icons.replay_10_rounded,
+            label: 'Back 10 seconds',
+            onTap: enabled
+                ? () => audio.seek(audio.position - const Duration(seconds: 10))
+                : null,
+          ),
+          StreamBuilder<PlayerState>(
+            stream: audio.playerStateStream,
+            builder: (context, snap) {
+              final done =
+                  snap.data?.processingState == ProcessingState.completed;
+              final playing = (snap.data?.playing ?? false) && !done;
+              return Semantics(
+                button: true,
+                label: playing ? 'Pause' : 'Play',
+                child: _Pressable(
+                  onTap: enabled
+                      ? () {
+                          HapticFeedback.lightImpact();
+                          if (done) audio.seek(Duration.zero);
+                          playing ? audio.pause() : audio.play();
+                        }
+                      : null,
+                  child: AnimatedOpacity(
+                    duration: const Duration(milliseconds: 200),
+                    opacity: enabled ? 1 : .4,
+                    child: Container(
+                      width: 76,
+                      height: 76,
+                      decoration: const BoxDecoration(
+                          color: text, shape: BoxShape.circle),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 160),
+                        transitionBuilder: (c, a) =>
+                            ScaleTransition(scale: a, child: c),
+                        child: Icon(
+                          playing
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                          key: ValueKey(playing),
+                          color: ink,
+                          size: 40,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+          StreamBuilder<LoopMode>(
+            stream: audio.loopModeStream,
+            builder: (context, snap) {
+              final on = snap.data == LoopMode.one;
+              return _Icon(
+                icon: Icons.repeat_one_rounded,
+                label: on ? 'Repeat is on' : 'Repeat is off',
+                active: on,
+                onTap: onRepeat,
+              );
+            },
+          ),
+        ],
+      );
+}
 
 class _Icon extends StatelessWidget {
   const _Icon(
