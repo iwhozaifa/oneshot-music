@@ -15,6 +15,19 @@ const text = Color(0xFFF2EEF7);
 const muted = Color(0xFF9A93A8);
 const accent = Color(0xFFC9B6FF);
 
+
+/// "…/track-1734-My Song.mp3" -> "My Song".
+String trackTitle(String? path) {
+  if (path == null) return 'No track yet';
+  final t = path
+      .split('/')
+      .last
+      .replaceFirst(RegExp(r'^track-\d+-'), '')
+      .replaceFirst(RegExp(r'\.[^.]+$'), '')
+      .trim();
+  return t.isEmpty ? 'Your track' : t;
+}
+
 class _Cover extends StatelessWidget {
   const _Cover({required this.image, required this.onTap});
   final ImageProvider? image;
