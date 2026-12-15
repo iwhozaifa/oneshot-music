@@ -83,7 +83,9 @@ class _PlayerState extends State<Player> {
     // New file name each time so Image.file doesn't show the cached old cover.
     final dest = '${dir.path}/$name-${DateTime.now().millisecondsSinceEpoch}-${f.name}';
     // Android hands back a content:// uri, so stream the bytes instead of copying a path.
-    await f.readAsByteStream().pipe(File(dest).openWrite());
+    final sink = File(dest).openWrite();
+    await sink.addStream(f.readAsByteStream());
+    await sink.close();
     final p = await SharedPreferences.getInstance();
     final old = p.getString(name);
     if (old != null && old != dest) File(old).delete().ignore();
