@@ -16,6 +16,42 @@ const muted = Color(0xFF9A93A8);
 const accent = Color(0xFFC9B6FF);
 
 
+class _Icon extends StatelessWidget {
+  const _Icon(
+      {required this.icon,
+      required this.label,
+      this.onTap,
+      this.active = false});
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        toggled: active,
+        label: label,
+        child: _Pressable(
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+                color: active ? accent : Colors.transparent,
+                shape: BoxShape.circle),
+            child: Icon(icon,
+                size: 28,
+                color: onTap == null
+                    ? muted.withAlpha(100)
+                    : (active ? ink : text)),
+          ),
+        ),
+      );
+}
+
 /// Scales down slightly while pressed, so every tap gets immediate feedback.
 class _Pressable extends StatefulWidget {
   const _Pressable({required this.child, this.onTap});
