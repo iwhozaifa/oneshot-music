@@ -15,6 +15,32 @@ const text = Color(0xFFF2EEF7);
 const muted = Color(0xFF9A93A8);
 const accent = Color(0xFFC9B6FF);
 
+class Player extends StatefulWidget {
+  const Player({super.key});
+
+  @override
+  State<Player> createState() => _PlayerState();
+}
+
+class _PlayerState extends State<Player> {
+  final _audio = AudioPlayer();
+  String? _track, _cover;
+
+  @override
+  void dispose() {
+    _audio.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cover = _cover == null ? null : FileImage(File(_cover!));
+    return Scaffold(
+      body: Stack(fit: StackFit.expand, children: [
+      ]),
+    );
+  }
+}
 
 /// "…/track-1734-My Song.mp3" -> "My Song".
 String trackTitle(String? path) {
