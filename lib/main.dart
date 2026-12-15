@@ -85,6 +85,11 @@ class _PlayerState extends State<Player> {
     }
   }
 
+  Future<void> _pickTrack() async {
+    final path = await _pickAndKeep(FileType.audio, 'track');
+    if (path != null) await _load(path);
+  }
+
   void _say(String msg) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
