@@ -76,6 +76,20 @@ class _PlayerState extends State<Player> {
     return dest;
   }
 
+  Future<void> _load(String path) async {
+    try {
+      await _audio.setFilePath(path);
+      setState(() => _track = path);
+    } catch (_) {
+      _say("That file can't be played. Pick another audio file.");
+    }
+  }
+
+  void _say(String msg) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+        content: Text(msg), behavior: SnackBarBehavior.floating));
+
   @override
   Widget build(BuildContext context) {
     final cover = _cover == null ? null : FileImage(File(_cover!));
