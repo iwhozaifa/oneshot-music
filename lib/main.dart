@@ -90,6 +90,11 @@ class _PlayerState extends State<Player> {
     if (path != null) await _load(path);
   }
 
+  Future<void> _pickCover() async {
+    final path = await _pickAndKeep(FileType.image, 'cover');
+    if (path != null) setState(() => _cover = path);
+  }
+
   void _say(String msg) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
