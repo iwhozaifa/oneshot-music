@@ -129,6 +129,22 @@ class _PlayerState extends State<Player> {
     final cover = _cover == null ? null : FileImage(File(_cover!));
     return Scaffold(
       body: Stack(fit: StackFit.expand, children: [
+        // Backdrop: the cover itself, blurred and dimmed, so the screen takes its colour.
+        if (cover != null)
+          ImageFiltered(
+            imageFilter: ImageFilter.blur(sigmaX: 60, sigmaY: 60),
+            child: Image(image: cover, fit: BoxFit.cover),
+          ),
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0x99121018), Color(0xF2121018), ink],
+              stops: [0, .55, 1],
+            ),
+          ),
+        ),
       ]),
     );
   }
