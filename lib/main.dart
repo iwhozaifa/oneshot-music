@@ -15,6 +15,70 @@ const text = Color(0xFFF2EEF7);
 const muted = Color(0xFF9A93A8);
 const accent = Color(0xFFC9B6FF);
 
+class _Cover extends StatelessWidget {
+  const _Cover({required this.image, required this.onTap});
+  final ImageProvider? image;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: 'Change cover',
+        child: _Pressable(
+          onTap: onTap,
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: Container(
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: surface,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: const [
+                  BoxShadow(
+                      color: Color(0x80000000),
+                      blurRadius: 40,
+                      offset: Offset(0, 20))
+                ],
+              ),
+              child: Stack(fit: StackFit.expand, children: [
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  child: image == null
+                      ? const Column(
+                          key: ValueKey('empty'),
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.add_photo_alternate_outlined,
+                                color: muted, size: 40),
+                            SizedBox(height: 10),
+                            Text('Tap to add a cover',
+                                style: TextStyle(color: muted, fontSize: 15)),
+                          ],
+                        )
+                      : Image(
+                          key: ValueKey(image),
+                          image: image!,
+                          fit: BoxFit.cover),
+                ),
+                if (image != null)
+                  Positioned(
+                    right: 12,
+                    bottom: 12,
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: const BoxDecoration(
+                          color: Color(0x99121018), shape: BoxShape.circle),
+                      child:
+                          const Icon(Icons.edit_outlined, size: 18, color: text),
+                    ),
+                  ),
+              ]),
+            ),
+          ),
+        ),
+      );
+}
+
 
 class _Icon extends StatelessWidget {
   const _Icon(
