@@ -95,6 +95,13 @@ class _PlayerState extends State<Player> {
     if (path != null) setState(() => _cover = path);
   }
 
+  Future<void> _toggleRepeat() async {
+    HapticFeedback.selectionClick();
+    final on = _audio.loopMode != LoopMode.one;
+    await _audio.setLoopMode(on ? LoopMode.one : LoopMode.off);
+    (await SharedPreferences.getInstance()).setBool('repeat', on);
+  }
+
   void _say(String msg) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
