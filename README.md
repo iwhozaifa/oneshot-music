@@ -6,6 +6,8 @@
 
 A music player that plays one song. Pick a track from your phone, give it a cover, press play.
 
+I built this for myself and use it personally.
+
 ## ✨ Features
 
 | | |
@@ -15,6 +17,14 @@ A music player that plays one song. Pick a track from your phone, give it a cove
 | ⏯️ **Simple controls** | Play, pause, seek, and jump back 10 seconds. |
 | 🔂 **Repeat** | Loop the track. The setting is remembered. |
 | ♿ **Accessible** | Playback controls and the cover have screen reader labels. |
+
+## 🔒 Privacy
+
+- No account, ads or analytics.
+- The app's code makes no network requests. It doesn't upload your track or cover.
+- It only opens the files you pick. Copies are kept in the app's private storage, and choosing a new track or cover deletes the old copy.
+
+The whole app is one file, [`lib/main.dart`](lib/main.dart), so you can check this yourself.
 
 ## 🚀 Getting started
 
@@ -60,22 +70,7 @@ test/title_test.dart  test for turning a file name into a title
 android/              Android project
 ```
 
-## 🏁 Milestones
-
-All on 15 December 2026 (UTC+5):
-
-| Time | Milestone |
-|---|---|
-| 11:15 | 🌱 Flutter project created, packages added |
-| 11:17 | 🎨 Player written, with its test |
-| 11:18 | 🔧 Moved to the current `file_picker` API and `material_ui` |
-| 11:19 | ✅ Analyzer clean, test passing |
-| 11:57 | 📱 First release APK confirmed built |
-
-The app was written before it had a git repo. The commits were rebuilt later from the session log: their times are the logged times, and the first version of `main.dart`, written in one go, is split by component.
-
 ## ⚠️ Known limits
 
 - Playback stops when you leave the app. There are no lock screen controls.
 - Android only.
-- Not yet tested on a real phone.
